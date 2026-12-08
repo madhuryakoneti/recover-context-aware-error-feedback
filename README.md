@@ -12,6 +12,16 @@ The prototype is built with **HTML, CSS, and vanilla JavaScript**. It does not u
 
 Does contextual and actionable error feedback help users understand and recover from common interaction errors more effectively than conventional error messages?
 
+## Research Contribution
+
+This project explores how contextual explanations and
+actionable recovery suggestions can help users respond
+to common interaction errors.
+
+Rather than only notifying users that an error occurred,
+the proposed interface attempts to explain the problem
+and guide users toward an appropriate correction.
+
 ## Interface conditions
 
 - **Condition A — Traditional feedback:** displays a short, generic message when an error is detected.
@@ -26,6 +36,21 @@ The prototype includes five controlled form scenarios:
 3. Invalid or past date
 4. Unsupported attachment type
 5. Attachment size exceeding the 10 MB limit
+
+The prototype was evaluated with approximately 16–20
+participants. Each participant tested both interface
+conditions across five error scenarios.
+
+Participants generally expressed a preference for the
+context-aware approach during verbal feedback,
+indicating that explanations and suggested recovery
+actions were perceived as more helpful than generic
+error messages.
+
+Since numerical satisfaction ratings and quantitative
+performance measurements were not retained, the
+findings are reported qualitatively. No statistical
+improvement is claimed.
 
 **Note:** Attachment type and size are simulated with form controls. The prototype does not upload or inspect real files.
 
