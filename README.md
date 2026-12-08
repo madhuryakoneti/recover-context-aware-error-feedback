@@ -4,6 +4,10 @@ Recover is a small web-based Human-Computer Interaction (HCI) research prototype
 
 The prototype is built with **HTML, CSS, and vanilla JavaScript**. It does not use an AI model, external API, framework, backend, or database.
 
+## Application Preview
+
+![Recover application interface](recover-home.png)
+
 ## Research question
 
 Does contextual and actionable error feedback help users understand and recover from common interaction errors more effectively than conventional error messages?
