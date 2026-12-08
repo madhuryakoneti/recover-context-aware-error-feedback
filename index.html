@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recover — Context-Aware Error Feedback Study</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">R</span><span>recover<span class="brand-dot">.</span></span></div>
+    <div class="topbar-right"><span class="study-label">HCI RESEARCH PROTOTYPE</span><span class="status-dot"></span><span class="status-text">Local demo</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">Improving User Error Recovery Through Context-Aware Interface Feedback</div>
+      <h1>Make errors easier<br><em>to recover from.</em></h1>
+      <p class="lead">Compare conventional error messages with contextual guidance that explains the problem and helps people fix it.</p>
+    </section>
+
+    <section class="study-controls panel">
+      <div class="section-heading">
+        <div><div class="eyebrow">STUDY SETUP</div><h2>Configure a task</h2></div>
+        <span class="step-pill">01 / 03</span>
+      </div>
+      <div class="control-grid">
+        <label>Participant ID<input id="participant" type="text" placeholder="e.g. P01" value="P01"></label>
+        <label>Interface condition<select id="condition"><option value="context">Context-aware feedback (B)</option><option value="traditional">Traditional feedback (A)</option></select></label>
+        <label>Task scenario<select id="scenario">
+          <option value="missing">Missing required field</option>
+          <option value="email">Invalid email address</option>
+          <option value="date">Invalid / past date</option>
+          <option value="filetype">Unsupported file type</option>
+          <option value="filesize">File exceeds size limit</option>
+        </select></label>
+      </div>
+      <div class="setup-bottom">
+        <p class="hint">Participant instructions: Correct the assigned error using the feedback provided. Your participant code is used instead of your name. Select <b>Start task</b> when ready.</p>
+        <button class="button button-primary" id="startTask">Start task <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="form-panel panel">
+        <div class="section-heading">
+          <div><div class="eyebrow">TASK ENVIRONMENT</div><h2>Submit your request</h2></div>
+          <span class="live-tag"><span></span> Interactive</span>
+        </div>
+        <p class="form-description">Complete the form below by correcting the intentional error. Attachment type and size are simulated selections; no files are uploaded.</p>
+        <form id="taskForm" novalidate>
+          <div class="field" id="nameField">
+            <label for="fullName">Full name <span class="required">*</span></label>
+            <input id="fullName" autocomplete="name" placeholder="e.g. Alex Morgan">
+            <small class="field-help">Enter your first and last name.</small>
+          </div>
+          <div class="field" id="emailField">
+            <label for="email">Email address <span class="required">*</span></label>
+            <input id="email" type="text" autocomplete="email" placeholder="name@example.com">
+            <small class="field-help">Use a valid email address.</small>
+          </div>
+          <div class="field" id="dateField">
+            <label for="date">Requested date <span class="required">*</span></label>
+            <input id="date" type="date">
+            <small class="field-help">Choose today or a future date.</small>
+          </div>
+          <div class="field" id="fileTypeField">
+            <label for="fileType">Attachment type <span class="required">*</span></label>
+            <select id="fileType"><option value="">Choose a file type</option><option value="pdf">PDF document (.pdf)</option><option value="docx">Word document (.docx)</option><option value="jpg">Image (.jpg)</option><option value="exe">Executable (.exe)</option><option value="zip">Archive (.zip)</option></select>
+            <small class="field-help">Accepted formats: PDF, DOCX, JPG. Simulated selection only.</small>
+          </div>
+          <div class="field" id="fileSizeField">
+            <label for="fileSize">Attachment size <span class="required">*</span></label>
+            <select id="fileSize"><option value="">Choose a size</option><option value="2">2 MB</option><option value="8">8 MB</option><option value="18">18 MB</option><option value="35">35 MB</option></select>
+            <small class="field-help">Maximum allowed size: 10 MB. Simulated selection only.</small>
+          </div>
+          <div id="feedback" class="feedback hidden" role="alert" aria-live="polite"></div>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Submit request <span>→</span></button>
+            <button class="button button-quiet" type="button" id="resetForm">Reset form</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="side-column">
+        <div class="panel task-card">
+          <div class="eyebrow">CURRENT TASK</div>
+          <h3 id="taskTitle">Missing required field</h3>
+          <p id="taskInstruction">Complete the form and correct the intentional error.</p>
+          <div class="timer-wrap"><span class="timer-label">TIME ELAPSED</span><strong id="timer">00:00</strong></div>
+          <div class="task-status" id="taskStatus"><span class="status-dot muted"></span> Not started</div>
+        </div>
+        <div class="panel condition-card">
+          <div class="eyebrow">ACTIVE CONDITION</div>
+          <div class="condition-name" id="conditionName">Context-aware feedback</div>
+          <p id="conditionDescription">Specific explanation, reason, and a recovery action.</p>
+          <div class="condition-key"><span class="key-dot context-key"></span> Condition B</div>
+          <div class="condition-key"><span class="key-dot traditional-key"></span> Condition A</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel metrics-panel">
+      <div class="section-heading">
+        <div><div class="eyebrow">EVALUATION LOG</div><h2>Study observations</h2></div>
+        <span class="step-pill">03 / 03</span>
+      </div>
+      <div class="metric-grid">
+        <div class="metric"><span>Completed tasks</span><strong id="completedMetric">0</strong></div>
+        <div class="metric"><span>Logged attempts</span><strong id="attemptMetric">0</strong></div>
+        <div class="metric"><span>Additional errors</span><strong id="errorsMetric">0</strong></div>
+        <div class="metric"><span>Avg. recovery time</span><strong id="timeMetric">—</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Participant</th><th>Condition</th><th>Scenario</th><th>Recovery time</th><th>Attempts</th><th>Extra errors</th><th>Satisfaction</th><th>Outcome</th></tr></thead><tbody id="logBody"><tr><td colspan="8" class="empty-row">No observations yet. Start a task and complete it to create a log entry.</td></tr></tbody></table>
+      </div>
+      <div class="log-actions">
+        <button class="button button-secondary" id="exportCsv">Export results (CSV)</button>
+        <button class="button button-quiet" id="clearLogs">Clear local study data</button>
+      </div>
+      <p class="privacy-note">Study data is stored only in this browser using local storage. Do not enter real personal information. Use participant codes.</p>
+    </section>
+    <footer>RECOVER / HCI PROJECT PROTOTYPE <span>Designed for comparative usability evaluation</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
+hci_error_recovery_results.csv
